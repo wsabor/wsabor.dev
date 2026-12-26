@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Não deixar o `next dev` injetar regras de agente no CLAUDE.md/AGENTS.md
+  // Não deixar o `next dev` injetar regras de agente no CLAUDE.md/AGENTS.md.
+  // São duas opções: esta e a experimental.agentUpgrade, mais abaixo.
   agentRules: false,
 
   images: {
@@ -14,6 +15,9 @@ const nextConfig = {
   // Otimizações de performance
   experimental: {
     optimizePackageImports: ["lucide-react"], // Otimiza imports de ícones
+    // Sem os lembretes de atualização do Next para agentes (criavam o AGENTS.md).
+    // As falhas conhecidas continuam aparecendo no `npm audit`.
+    agentUpgrade: false,
   },
 
   // /home nunca existiu neste site, mas o Google rastreou (Search Console, 404)
